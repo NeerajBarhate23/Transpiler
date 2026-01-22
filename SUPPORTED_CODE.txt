@@ -1,0 +1,74 @@
+# Supported Code for Transpiler
+
+This transpiler is designed for **Algorithmic Logic** (Source-to-Source Translation).
+It is NOT a full Python-to-C compiler.
+
+## ✅ SUPPORTED FEATURES
+The following constructs work correctly:
+
+1. **Variables & Types**
+   - Integers (`x = 5`)
+   - Strings (basic printing: `x = "Hello"`)
+   - Arrays/Lists (passed as arguments, accessed via `arr[i]`)
+
+2. **Control Flow**
+   - `if`, `else`, `elif` (converted to `if/else`)
+   - `for i in range(n)` loops
+   - `for i in range(start, end)` loops
+   - `while` loops
+   - `break` and `continue`
+
+3. **Functions**
+   - Function definitions (`def my_func(a, b):`)
+   - Function calls (`my_func(1, 2)`)
+   - `return` statements
+   - `main` block (`if __name__ == "__main__":`)
+
+4. **Operators**
+   - Arithmetic: `+`, `-`, `*`, `/`, `%`
+   - Comparison: `<`, `>`, `<=`, `>=`, `==`, `!=`
+   - Logical: `and`, `or`, `not`
+
+5. **Built-in Functions (Mapped)**
+   - `print(...)`  -> `printf(...)`
+   - `len(arr)`    -> `n` (parameter passed automatically)
+
+---
+
+## ❌ UNSUPPORTED (WILL FAIL)
+
+1. **Data Structures**
+   - List creation (`x = []` or `x = [1, 2]`) - *Not yet supported*
+   - Dictionaries (`x = {'a': 1}`)
+   - Sets, Tuples (except for swapping `a,b = b,a`)
+
+2. **Advanced Language Features**
+   - Classes & Objects (`class Foo:`)
+   - List Comprehensions (`[x*2 for x in arr]`)
+   - Lambda functions
+   - Generators (`yield`)
+   - Exception handling (`try/except`)
+
+3. **Standard Library**
+   - No imports allowed (`import math`, `import random`)
+   - No filesystem access (`open()`)
+
+## EXAMPLES
+
+### WORKS:
+```python
+def factorial(n):
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+
+if __name__ == "__main__":
+    print(factorial(5))
+```
+
+### FAILS:
+```python
+import math  # Import not supported
+x = [1, 2, 3] # List assignment not supported
+dictionaries = {} # Dicts not supported
+```
